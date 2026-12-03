@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The count guard of a cargo test run: python3 scripts/test_count.py <cargo test log> <minimum passed>
+"""The count guard of a cargo test run: python3 scripts/cargo_test_count.py <cargo test log> <minimum passed>
 
 Sums every `test result: <state>. <passed> passed; <failed> failed` line of the log (ANSI colour codes removed) and
 exits 0 only when at least one such line was read, nothing failed and at least <minimum passed> tests passed. A log
@@ -21,7 +21,7 @@ def count(text: str) -> tuple[int, int, int]:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 2 or not argv[1].isdigit():
-        print("usage: test_count.py <cargo test log> <minimum passed>", file=sys.stderr)
+        print("usage: cargo_test_count.py <cargo test log> <minimum passed>", file=sys.stderr)
         return 2
     try:
         with open(argv[0], encoding="utf-8", errors="replace") as f:

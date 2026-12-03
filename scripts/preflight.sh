@@ -1006,7 +1006,7 @@ step "ci.yml / test: Test (all bridges, ALICE crates by git, branch main; at lea
   set -o pipefail
   log=$(mktemp)
   cargo test --features "$BRIDGE_FEATURES" 2>&1 | tee "$log"
-  python3 scripts/test_count.py "$log" 211
+  python3 scripts/cargo_test_count.py "$log" 211
 )
 )
 
