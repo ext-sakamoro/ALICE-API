@@ -4,6 +4,9 @@ All notable changes to ALICE-API will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- serde_json を 1.0.154 から 1.0.157 へ (RUSTSEC-2026-0649 / RUSTSEC-2026-0650、Cargo.lock 1 個、他の依存は動かしていない)
+
 ### Changed
 - alice-auth / alice-crypto / alice-queue / alice-analytics を git の branch main + version で引く CI の sibling の checkout と stub をやめ、全 job が実物を解決して build する deny_graph_guard は git の rev と branch の両方を読み、解決がその branch から取ったかを見る
 - 変異試験の script に時間制限を入れた 時間を超えた変異は process group ごと止めて red に数える
